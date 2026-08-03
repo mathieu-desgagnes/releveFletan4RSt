@@ -383,59 +383,59 @@ tirage_stations <- function(
   ##
   transcrireFormat <- function(coord) {
     ## transcrire les stations en différents format (DMM, DMS, DD)
-    ## coord['Latitude DMM'] <- sprintf("%d\u00B0%06.3f'",
+    ## coord['Latitude.DMM'] <- sprintf("%d\u00B0%06.3f'",
     ##                                 floor(coord[,'Y']),
     ##                                 coord[,'Y']%%1*60)
-    ## coord['Longitude DMM'] <- sprintf("-%d\u00B0%06.3f'",
+    ## coord['Longitude.DMM'] <- sprintf("-%d\u00B0%06.3f'",
     ##                                  floor(-coord[,'X']),
     ##                                  -coord[,'X']%%1*60)
-    ## coord['Latitude DMS'] <- sprintf("%d\u00B0%02d'%02d\"",
+    ## coord['Latitude.DMS'] <- sprintf("%d\u00B0%02d'%02d\"",
     ##                                 floor(coord[,'Y']),
     ##                                 floor(coord[,'Y']%%1*60),
     ##                                 floor((coord[,'Y']%%1*60)%%1*60))
-    ## coord['Longitude DMS'] <- sprintf("-%d\u00B0%02d'%02d\"",
+    ## coord['Longitude.DMS'] <- sprintf("-%d\u00B0%02d'%02d\"",
     ##                                  floor(-coord[,'X']),
     ##                                  floor(-coord[,'X']%%1*60),
     ##                                  floor((-coord[,'X']%%1*60)%%1*60))
-    ## coord['Latitude DD'] <- sprintf("%.5f\u00B0", coord[,'Y'])
-    ## coord['Longitude DD'] <- sprintf("-%.5f\u00B0", -coord[,'X'])
-    coord['Latitude DMM'] <- sprintf(
+    ## coord['Latitude.DD'] <- sprintf("%.5f\u00B0", coord[,'Y'])
+    ## coord['Longitude.DD'] <- sprintf("-%.5f\u00B0", -coord[,'X'])
+    coord['Latitude.DMM'] <- sprintf(
       "%d°%06.3f'",
       floor(coord[, 'Y']),
       coord[, 'Y'] %% 1 * 60
     )
-    coord['Longitude DMM'] <- sprintf(
+    coord['Longitude.DMM'] <- sprintf(
       "-%d°%06.3f'",
       floor(-coord[, 'X']),
       -coord[, 'X'] %% 1 * 60
     )
-    coord['Latitude DMS'] <- sprintf(
+    coord['Latitude.DMS'] <- sprintf(
       "%d°%02d'%02d\"",
       floor(coord[, 'Y']),
       floor(coord[, 'Y'] %% 1 * 60),
       floor((coord[, 'Y'] %% 1 * 60) %% 1 * 60)
     )
-    coord['Longitude DMS'] <- sprintf(
+    coord['Longitude.DMS'] <- sprintf(
       "-%d°%02d'%02d\"",
       floor(-coord[, 'X']),
       floor(-coord[, 'X'] %% 1 * 60),
       floor((-coord[, 'X'] %% 1 * 60) %% 1 * 60)
     )
-    coord['Latitude DD'] <- sprintf("%.5f°", coord[, 'Y'])
-    coord['Longitude DD'] <- sprintf("-%.5f°", -coord[, 'X'])
+    coord['Latitude.DD'] <- sprintf("%.5f°", coord[, 'Y'])
+    coord['Longitude.DD'] <- sprintf("-%.5f°", -coord[, 'X'])
     coord
-    ## temp['Latitude DMM'] <- paste0(floor(coord[,'Y']), '\u00B0',
+    ## temp['Latitude.DMM'] <- paste0(floor(coord[,'Y']), '\u00B0',
     ##                                formatC(coord[,'Y']%%1*60, digits=3, width=6, flag='0', format='f'), '\u2032')
-    ## temp['Longitude DMM'] <- paste0('-',floor(-coord[,'X']), '\u00B0',
+    ## temp['Longitude.DMM'] <- paste0('-',floor(-coord[,'X']), '\u00B0',
     ##                                 formatC(-coord[,'X']%%1*60, digits=3, width=6, flag='0', format='f'), '\u2032')
-    ## temp['Latitude DMS'] <- paste0(floor(coord[,'Y']), '\u00B0',
+    ## temp['Latitude.DMS'] <- paste0(floor(coord[,'Y']), '\u00B0',
     ##                                formatC(floor(coord[,'Y']%%1*60), digits=0, width=2, flag='0', format='f'), '\u2032',
     ##                                formatC(floor((coord[,'Y']%%1*60)%%1*60), digits=0, width=2, flag='0', format='f'), '\u02BA')
-    ## temp['Longitude DMS'] <- paste0('-',floor(-coord[,'X']), '\u00B0',
+    ## temp['Longitude.DMS'] <- paste0('-',floor(-coord[,'X']), '\u00B0',
     ##                                 formatC(floor(-coord[,'X']%%1*60), digits=0, width=2, flag='0', format='f'), '\u2032',
     ##                                 formatC(floor((-coord[,'X']%%1*60)%%1*60), digits=0, width=2, flag='0', format='f'), '\u02BA')
-    ## temp['Latitude DD'] <- paste0(formatC(round(coord[,'Y'],5), digits=7), '\u00B0')
-    ## temp['Longitude DD'] <- paste0('-',formatC(round(-coord[,'X'],5), digits=7), '\u00B0')
+    ## temp['Latitude.DD'] <- paste0(formatC(round(coord[,'Y'],5), digits=7), '\u00B0')
+    ## temp['Longitude.DD'] <- paste0('-',formatC(round(-coord[,'X'],5), digits=7), '\u00B0')
     ## temp
   }
   temp <- transcrireFormat(coord = coord.temp)
@@ -838,12 +838,12 @@ tirage_stations <- function(
       'strateProf',
       'profondeur',
       'priorite',
-      'Latitude DMM',
-      'Longitude DMM',
-      'Latitude DMS',
-      'Longitude DMS',
-      'Latitude DD',
-      'Longitude DD'
+      'Latitude.DMM',
+      'Longitude.DMM',
+      'Latitude.DMS',
+      'Longitude.DMS',
+      'Latitude.DD',
+      'Longitude.DD'
     )
   )
   names(stations.fin.dms) <- c(
@@ -853,12 +853,12 @@ tirage_stations <- function(
     'strateProfondeur',
     'profondeur',
     'choix',
-    'Latitude DMM',
-    'Longitude DMM',
-    'Latitude DMS',
-    'Longitude DMS',
-    'Latitude DD',
-    'Longitude DD'
+    'Latitude.DMM',
+    'Longitude.DMM',
+    'Latitude.DMS',
+    'Longitude.DMS',
+    'Latitude.DD',
+    'Longitude.DD'
   )
   write.csv2(
     stations.fin.dms,

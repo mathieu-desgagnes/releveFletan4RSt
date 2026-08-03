@@ -66,9 +66,12 @@ produire_carte_protocole <- function(
     file.path(dir_stations, 'stationsProposees.csv'),
     stringsAsFactors = FALSE
   )
-  stationsFinales <- read.csv2(
-    file.path(dir_stations, 'stationsFinales_DMS.csv'),
-    stringsAsFactors = FALSE
+  # stationsFinales <- read.csv2(
+  #   file.path(dir_stations, 'stationsProposeesAvecID_DMS.csv'),
+  #   stringsAsFactors = FALSE
+  # )
+  stationsFinales <- openxlsx::read.xlsx(
+    xlsxFile = file.path(dir_station, 'stations_proposees_avecID_DMS.xlsx')
   )
   # stationsFinales <- read.csv2(
   #   file.path(dir_stations, 'stationsFinales.csv'),
@@ -76,8 +79,11 @@ produire_carte_protocole <- function(
   # )
   ## table(stationsTt$priorite); table(stationsTt$strateOpano)
   ## stations4RST <- subset(stationsTt, strateOpano!='3PN')
-  stations <- subset(stationsFinales, choix %in% c('base', 'exploratoireSud'))
-  stations4Rab <- subset(stationsFinales, choix %in% c('supplementaire4Ra'))
+  stations <- subset(
+    stationsFinales,
+    priorite %in% c('base', 'exploratoireSud')
+  )
+  stations4Rab <- subset(stationsFinales, priorite %in% c('supplementaire4Ra'))
 
   ## 3) écrire les stations sous forme de tableau pour protocole
   ## le format est de 42 lignes, avec 3x 3 colonnes ('id','latitude','longitude')
@@ -85,15 +91,15 @@ produire_carte_protocole <- function(
     dim = c(42, 9),
     dimnames = list(NULL, rep(c('id', 'Latitude DD', 'Longitude DD'), 3))
   )
-  temp[1:42, 1:3] <- as.matrix(stationsFinales[
+  temp[1:42, 1:3] <- as.matrix(stations[
     match(1:42, stations$id),
     c('id', 'Latitude.DD', 'Longitude.DD')
   ])
-  temp[1:42, 4:6] <- as.matrix(stationsFinales[
+  temp[1:42, 4:6] <- as.matrix(stations[
     match(43:84, stations$id),
     c('id', 'Latitude.DD', 'Longitude.DD')
   ])
-  temp[1:41, 7:9] <- as.matrix(stationsFinales[
+  temp[1:41, 7:9] <- as.matrix(stations[
     match(85:125, stations$id),
     c('id', 'Latitude.DD', 'Longitude.DD')
   ])
@@ -112,15 +118,15 @@ produire_carte_protocole <- function(
     dim = c(42, 9),
     dimnames = list(NULL, rep(c('id', 'Latitude DMM', 'Longitude DMM'), 3))
   )
-  temp[1:42, 1:3] <- as.matrix(stationsFinales[
+  temp[1:42, 1:3] <- as.matrix(stations[
     match(1:42, stations$id),
     c('id', 'Latitude.DMM', 'Longitude.DMM')
   ])
-  temp[1:42, 4:6] <- as.matrix(stationsFinales[
+  temp[1:42, 4:6] <- as.matrix(stations[
     match(43:84, stations$id),
     c('id', 'Latitude.DMM', 'Longitude.DMM')
   ])
-  temp[1:41, 7:9] <- as.matrix(stationsFinales[
+  temp[1:41, 7:9] <- as.matrix(stations[
     match(85:125, stations$id),
     c('id', 'Latitude.DMM', 'Longitude.DMM')
   ])
@@ -139,15 +145,15 @@ produire_carte_protocole <- function(
     dim = c(42, 9),
     dimnames = list(NULL, rep(c('id', 'Latitude DMS', 'Longitude DMS'), 3))
   )
-  temp[1:42, 1:3] <- as.matrix(stationsFinales[
+  temp[1:42, 1:3] <- as.matrix(stations[
     match(1:42, stations$id),
     c('id', 'Latitude.DMS', 'Longitude.DMS')
   ])
-  temp[1:42, 4:6] <- as.matrix(stationsFinales[
+  temp[1:42, 4:6] <- as.matrix(stations[
     match(43:84, stations$id),
     c('id', 'Latitude.DMS', 'Longitude.DMS')
   ])
-  temp[1:41, 7:9] <- as.matrix(stationsFinales[
+  temp[1:41, 7:9] <- as.matrix(stations[
     match(85:125, stations$id),
     c('id', 'Latitude.DMS', 'Longitude.DMS')
   ])
@@ -166,8 +172,8 @@ produire_carte_protocole <- function(
   ## 3a) écrire toutes les stations dans un .csv avec les différents formats
   temp <- stations[, c(
     'id',
-    'ssZoneOpano',
-    'strateProfondeur',
+    'strateOpano',
+    'strateProf',
     'Latitude.DMS',
     'Longitude.DMS',
     'Latitude.DMM',
