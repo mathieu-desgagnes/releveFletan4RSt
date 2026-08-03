@@ -308,12 +308,13 @@ tirage_stations <- function(
     ),
   ]
   stations_choisies[is.na(stations_choisies$profondeur), ]
+  buffer_prof <- 0.02
   stations_choisies[
     which(
-      stations_choisies$profondeur < 20 |
-        (stations_choisies$profondeur < 100 &
-          stations_choisies$profondeur > 50) |
-        stations_choisies$profondeur > 300
+      stations_choisies$profondeur < 20 * (1 - buffer_prof) |
+        (stations_choisies$profondeur < 100 * (1 - buffer_prof) &
+          stations_choisies$profondeur > 50 * (1 + buffer_prof)) |
+        stations_choisies$profondeur > 300 * (1 + buffer_prof)
     ),
   ]
   ## ajuster priorite à 'base' et à 'alternatives', en nombre égal
@@ -547,8 +548,8 @@ tirage_stations <- function(
     )
   )
 
-  if (opano_3Pn) {
-    # option4 ajouter 3 stations en 'cote' et 3 stations en 'prof' (préférée en 2025)
+  if (!opano_3Pn) {
+    # option4 ajouter 3 stations en 'cote' et 3 stations en 'prof' (préférée en 2025 et 2026)
     stA <- stations[
       which(
         stations$priorite %in%
@@ -579,8 +580,32 @@ tirage_stations <- function(
 
     switch(
       as.character(annee),
-      '2025' = {
+      '2026' = {
         # ajouter 2 stations "exploratoire" fixées par GNSFPB et 3 stations "exploratoires" fixées par PEIFA
+        stations[nrow(stations) + 1:5, ] <- list(
+          idGlobal = rep(NA, 5),
+          strateOpano = c(rep('4TG', 2), '4TL', rep('4TG', 2)),
+          strateProf = rep('cote', 5),
+          profondeur = rep(NA, 5),
+          priorite = rep('exploratoireSud', 5),
+          X = c(
+            -61.75349, #121 gnsfpb
+            -61.42684, #122 gnsfpb
+            -62.28196, #123 gnsfpb
+            -64 - 28.578 / 60, #124
+            -63 - 28.447 / 60
+          ), #125
+          Y = c(
+            45.94587, #121
+            46.45179, #122
+            45.78029, #123
+            47 + 03.706 / 60, #124
+            46 + 37.160 / 60
+          ) #125
+        )
+      },
+      '2025' = {
+        # ajouter 1 stations "exploratoire" fixées par PEIFA et 4 stations "exploratoires" aléatoires
         stations[nrow(stations) + 1, ] <- list(
           idGlobal = NA,
           strateOpano = '4TL',
@@ -743,7 +768,7 @@ tirage_stations <- function(
   stations.temp <- transcrireFormat(coord = stations)
   ##
   write.csv2(
-    stations,
+    stations.temp,
     file = ifelse(
       opano_3Pn,
       file.path(dir_station, 'stationsProposeesAvecID_DMS_3pn.csv'),
@@ -754,7 +779,7 @@ tirage_stations <- function(
     quote = FALSE
   )
   openxlsx::write.xlsx(
-    stations,
+    stations.temp,
     file = ifelse(
       opano_3Pn,
       file.path(dir_station, 'stations_proposees_avecID_DMS_3pn.xlsx'),
@@ -763,7 +788,7 @@ tirage_stations <- function(
   )
 
   stations.fin <- subset(
-    stations,
+    stations.temp,
     !is.na(id),
     select = c(
       'id',
@@ -861,5 +886,5 @@ tirage_stations <- function(
     )
   )
 
-  stations
+  stations.temp
 }

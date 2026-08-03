@@ -85,15 +85,15 @@ produire_carte_protocole <- function(
     dim = c(42, 9),
     dimnames = list(NULL, rep(c('id', 'Latitude DD', 'Longitude DD'), 3))
   )
-  temp[1:42, 1:3] <- as.matrix(stations[
+  temp[1:42, 1:3] <- as.matrix(stationsFinales[
     match(1:42, stations$id),
     c('id', 'Latitude.DD', 'Longitude.DD')
   ])
-  temp[1:42, 4:6] <- as.matrix(stations[
+  temp[1:42, 4:6] <- as.matrix(stationsFinales[
     match(43:84, stations$id),
     c('id', 'Latitude.DD', 'Longitude.DD')
   ])
-  temp[1:41, 7:9] <- as.matrix(stations[
+  temp[1:41, 7:9] <- as.matrix(stationsFinales[
     match(85:125, stations$id),
     c('id', 'Latitude.DD', 'Longitude.DD')
   ])
@@ -112,15 +112,15 @@ produire_carte_protocole <- function(
     dim = c(42, 9),
     dimnames = list(NULL, rep(c('id', 'Latitude DMM', 'Longitude DMM'), 3))
   )
-  temp[1:42, 1:3] <- as.matrix(stations[
+  temp[1:42, 1:3] <- as.matrix(stationsFinales[
     match(1:42, stations$id),
     c('id', 'Latitude.DMM', 'Longitude.DMM')
   ])
-  temp[1:42, 4:6] <- as.matrix(stations[
+  temp[1:42, 4:6] <- as.matrix(stationsFinales[
     match(43:84, stations$id),
     c('id', 'Latitude.DMM', 'Longitude.DMM')
   ])
-  temp[1:41, 7:9] <- as.matrix(stations[
+  temp[1:41, 7:9] <- as.matrix(stationsFinales[
     match(85:125, stations$id),
     c('id', 'Latitude.DMM', 'Longitude.DMM')
   ])
@@ -139,15 +139,15 @@ produire_carte_protocole <- function(
     dim = c(42, 9),
     dimnames = list(NULL, rep(c('id', 'Latitude DMS', 'Longitude DMS'), 3))
   )
-  temp[1:42, 1:3] <- as.matrix(stations[
+  temp[1:42, 1:3] <- as.matrix(stationsFinales[
     match(1:42, stations$id),
     c('id', 'Latitude.DMS', 'Longitude.DMS')
   ])
-  temp[1:42, 4:6] <- as.matrix(stations[
+  temp[1:42, 4:6] <- as.matrix(stationsFinales[
     match(43:84, stations$id),
     c('id', 'Latitude.DMS', 'Longitude.DMS')
   ])
-  temp[1:41, 7:9] <- as.matrix(stations[
+  temp[1:41, 7:9] <- as.matrix(stationsFinales[
     match(85:125, stations$id),
     c('id', 'Latitude.DMS', 'Longitude.DMS')
   ])
@@ -292,11 +292,11 @@ produire_carte_protocole <- function(
     #   ##     addLines(courbeNiveau.thin[[paste0('prof',i,'m')]], col='grey70')
     #   ## }
     # }
-    if (!lignesPoissonFond) {
-      addLines(ssZone$opanoSsZone$lignes, lwd = 1)
-    } else {
-      addLines(ssZone$poissonFond$lignes, lwd = 1)
-    }
+    # if (!lignesPoissonFond) {
+    #   addLines(ssZone$opanoSsZone$lignes, lwd = 1)
+    # } else {
+    #   addLines(ssZone$poissonFond$lignes, lwd = 1)
+    # }
     ## addLines(zpmBA, col=2)
     ## addLines(zpmBA1, col=2)
     ## addLines(posLFA25, col=2)
