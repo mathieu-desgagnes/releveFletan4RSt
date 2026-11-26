@@ -71,8 +71,9 @@ produire_carte_protocole <- function(
   #   stringsAsFactors = FALSE
   # )
   stationsFinales <- openxlsx::read.xlsx(
-    xlsxFile = file.path(dir_station, 'stations_proposees_avecID_DMS.xlsx')
+    xlsxFile = file.path(dir_stations, 'stations_proposees_avecID_DMS.xlsx')
   )
+  file.info(file.path(dir_stations, 'stations_proposees_avecID_DMS.xlsx'))$mtime
   # stationsFinales <- read.csv2(
   #   file.path(dir_stations, 'stationsFinales.csv'),
   #   stringsAsFactors = FALSE

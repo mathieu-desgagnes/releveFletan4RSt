@@ -308,7 +308,7 @@ tirage_stations <- function(
     ),
   ]
   stations_choisies[is.na(stations_choisies$profondeur), ]
-  buffer_prof <- 0.02
+  buffer_prof <- 0
   stations_choisies[
     which(
       stations_choisies$profondeur < 20 * (1 - buffer_prof) |
