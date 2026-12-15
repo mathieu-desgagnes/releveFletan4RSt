@@ -17,7 +17,8 @@
 #'
 #' @param origine chemin d'accès de la base de données
 #' @param destination chemin d'accès où enregistrer la base de données de travail
-#' @param ne_pas_mettre_a_jour_version_locale si TRUE, aucune modification ne sera faite sur la base de données locale
+#' @param ne_pas_mettre_a_jour_version_locale si TRUE, aucune modification ne sera faite sur
+#' la base de données locale, si FALSE force la mise à jour, et NULL mets à jour si nécessaire
 #'
 #' @returns `data.frame` mis en forme
 #' @export
@@ -28,7 +29,7 @@
 lecture_stations <- function(
   origine,
   destination,
-  ne_pas_mettre_a_jour_version_locale = FALSE
+  ne_pas_mettre_a_jour_version_locale = NULL
 ) {
   ## déterminer si des versions locales existent et s'il y a besoin de mise à jour
   exist_dossier_v_locale <- !is.null(destination) &&
@@ -56,8 +57,10 @@ lecture_stations <- function(
   ##
   ## lire le ficher local si approprié, sinon lire le fichier réseau, polir celui et possiblement l'enregistrer localement
   if (
-    (ne_pas_mettre_a_jour_version_locale && exist_fichier_v_locale) ||
-      !besoin_maj
+    (!isFALSE(ne_pas_mettre_a_jour_version_locale) ||
+      isTRUE(ne_pas_mettre_a_jour_version_locale) ||
+      !besoin_maj) &&
+      exist_fichier_v_locale
   ) {
     message(
       "Stations: aucune mise à jour nécessaire, lecture depuis le cache local."
@@ -529,7 +532,7 @@ lecture_stations <- function(
   }
   write.csv2(
     stations.toutes,
-    file = paste0(destination, 'stations_vTrav.csv'),
+    file = file.path(destination, 'stations_vTrav.csv'),
     row.names = FALSE
   )
   if (
