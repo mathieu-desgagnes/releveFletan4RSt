@@ -45,10 +45,10 @@ lecture_stations <- function(
   ##
   ## lire le ficher local si approprié, sinon lire le fichier réseau, polir celui et possiblement l'enregistrer localement
   if (
-    (!isFALSE(ne_pas_mettre_a_jour_version_locale) ||
-      isTRUE(ne_pas_mettre_a_jour_version_locale) ||
-      !besoin_maj) &&
-      exist_fichier_v_locale
+    exist_fichier_v_locale &&
+      (isTRUE(ne_pas_mettre_a_jour_version_locale) ||
+        (!isFALSE(ne_pas_mettre_a_jour_version_locale) &&
+          !besoin_maj))
   ) {
     message(
       "Stations: lecture de la sauvegarde local."

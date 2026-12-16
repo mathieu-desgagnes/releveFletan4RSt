@@ -45,10 +45,10 @@ lecture_longueurs <- function(
   ##
   ## lire le ficher local si approprié, sinon lire le fichier réseau, polir celui et possiblement l'enregistrer localement
   if (
-    (!isFALSE(ne_pas_mettre_a_jour_version_locale) ||
-      isTRUE(ne_pas_mettre_a_jour_version_locale) ||
-      !besoin_maj) &&
-      exist_fichier_v_locale
+    exist_fichier_v_locale &&
+      (isTRUE(ne_pas_mettre_a_jour_version_locale) ||
+        (!isFALSE(ne_pas_mettre_a_jour_version_locale) &&
+          !besoin_maj))
   ) {
     message(
       "Longueurs: lecture de la sauvegarde local."
@@ -79,6 +79,7 @@ lecture_longueurs <- function(
     ##
     ## formatage
     longueurs.init$longueur_cm <- as.numeric(longueurs.init$longueur_cm)
+    longueurs.init$espece <- standardiser_nom_espece(longueurs.init$espece)
     table(longueurs.init$espece)
     longueurs.init[
       longueurs.init$espece == 'fletan',
