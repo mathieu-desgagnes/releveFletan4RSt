@@ -53,7 +53,7 @@ lecture_stations <- function(
     message(
       "Stations: lecture de la sauvegarde local."
     )
-    ziff.temp <- readRDS(file.path(
+    stations.init <- readRDS(file.path(
       destination,
       'stations_vTrav.rds'
     ))

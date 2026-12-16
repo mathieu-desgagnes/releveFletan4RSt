@@ -53,7 +53,7 @@ lecture_longueurs <- function(
     message(
       "Longueurs: lecture de la sauvegarde local."
     )
-    ziff.temp <- readRDS(file.path(
+    longueurs.init <- readRDS(file.path(
       destination,
       'longueurs_vTrav.rds'
     ))
@@ -62,7 +62,7 @@ lecture_longueurs <- function(
     longueurs.init <- read.csv2(
       file = origine,
       stringsAsFactors = FALSE,
-      dec = ',',
+      dec = '.',
       na.strings = 'NA'
     )
     ##
