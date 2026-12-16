@@ -31,7 +31,6 @@ lecture_stations <- function(
   destination,
   ne_pas_mettre_a_jour_version_locale = NULL
 ) {
-  ## déterminer si des versions locales existent et s'il y a besoin de mise à jour
   exist_dossier_v_locale <- !is.null(destination) &&
     dir.exists(paths = destination)
   exist_fichier_v_locale <- exist_dossier_v_locale &&
@@ -39,21 +38,10 @@ lecture_stations <- function(
       destination,
       'stations_vTrav.rds'
     ))
-  besoin_maj <- TRUE
-  if (!exist_fichier_v_locale) {
-    message(
-      paste("Il n'y a pas de version locale du fichier des stations")
-    )
-  } else {
-    temps.f_reseau <- file.info(file.path(origine))$mtime
-    temps.f_local <- file.info(file.path(
-      destination,
-      'stations_vTrav.rds'
-    ))$mtime
-    besoin_maj <- is.na(temps.f_reseau) ||
-      is.na(temps.f_local) ||
-      (temps.f_reseau > temps.f_local)
-  }
+  besoin_maj <- a_mettre_a_jour(
+    origine,
+    file.path(destination, 'stations_vTrav.rds')
+  )
   ##
   ## lire le ficher local si approprié, sinon lire le fichier réseau, polir celui et possiblement l'enregistrer localement
   if (
@@ -63,7 +51,7 @@ lecture_stations <- function(
       exist_fichier_v_locale
   ) {
     message(
-      "Stations: aucune mise à jour nécessaire, lecture depuis le cache local."
+      "Stations: lecture de la sauvegarde local."
     )
     ziff.temp <- readRDS(file.path(
       destination,
@@ -529,17 +517,11 @@ lecture_stations <- function(
       )
     }
     stations.toutes <- stations.choix
-  }
-  write.csv2(
-    stations.toutes,
-    file = file.path(destination, 'stations_vTrav.csv'),
-    row.names = FALSE
-  )
-  if (
-    !ne_pas_mettre_a_jour_version_locale &&
-      exist_dossier_v_locale &&
-      besoin_maj
-  ) {
+    write.csv2(
+      stations.toutes,
+      file = file.path(destination, 'stations_vTrav.csv'),
+      row.names = FALSE
+    )
     message("Stations: mise à jour du cache local.")
     saveRDS(
       stations.toutes,
